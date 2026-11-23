@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import LogoModel from "./LogoModel";
 import { Icon, MaybeLink, Portrait, Section, stagger } from "./components";
-import { club, departments, featuredEvent, links, mentor, objectives, roadmap, team, vision } from "./content";
+import { club, departments, eventPlan, featuredEvent, links, mentor, objectives, planningNotes, roadmap, team, vision } from "./content";
 
 // Shared length for the text reveal and both logo videos so they start and end together.
 const ANIMATION_SECONDS = 3;
@@ -23,6 +23,22 @@ export default function Home() {
   const bvritVideo = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [expandedEvents, setExpandedEvents] = useState<Record<string, boolean>>({});
+
+  const toggleEvent = (id: string) => {
+    setExpandedEvents((current) => ({ ...current, [id]: !current[id] }));
+  };
+
+  const allExpanded = eventPlan.length > 0 && eventPlan.every((event) => !!expandedEvents[event.id]);
+
+  const toggleAllEvents = () => {
+    const nextState = !allExpanded;
+    const nextMap: Record<string, boolean> = {};
+    for (const event of eventPlan) {
+      nextMap[event.id] = nextState;
+    }
+    setExpandedEvents(nextMap);
+  };
 
   // On refresh, cached videos can finish loading before hydration attaches onLoadedData, so check readyState directly.
   // The timeout keeps the page from staying blank if a video never loads.
@@ -190,22 +206,181 @@ export default function Home() {
           </div>
         </Section>
 
-        {/* Roadmap */}
-        <Section id="roadmap" className="block light" labelledBy="roadmap-title">
-          <div className="section-head reveal-item">
-            <div><p className="kicker">WHERE WE&apos;RE HEADED</p><h2 id="roadmap-title">Event Roadmap</h2></div>
-            <span className="badge badge-outline">All activities tentative</span>
+        {/* Tentative Plan of Events */}
+        <Section id="roadmap" className="block light plan-section" labelledBy="roadmap-title">
+          <div className="section-head plan-head reveal-item">
+            <div className="plan-head-copy">
+              <div className="plan-eyebrow-row">
+                <p className="kicker">OUR PROPOSED ACTIVITIES</p>
+                <span className="plan-pill-tag">ACADEMIC YEAR 2026–27</span>
+              </div>
+              <h2 id="roadmap-title" className="plan-title">Tentative Plan of Events</h2>
+              <p className="plan-subtitle">
+                A year of cloud learning, hands-on experiences, innovation and collaboration.
+              </p>
+              <p className="plan-disclaimer">
+                All activities are proposed and dates are tentative, subject to confirmation.
+              </p>
+            </div>
+            <div className="plan-head-controls">
+              <div className="plan-badges-group">
+                <span className="badge badge-outline">Academic Year 2026–27</span>
+                <span className="badge badge-tentative-tag">Tentative Plan</span>
+              </div>
+              <button
+                type="button"
+                className="plan-expand-all-btn"
+                onClick={toggleAllEvents}
+                aria-label={allExpanded ? "Collapse all event details" : "Expand all event details"}
+              >
+                <span>{allExpanded ? "Collapse All Details" : "Expand All Details"}</span>
+                <svg
+                  className={`plan-toggle-icon ${allExpanded ? "is-expanded" : ""}`}
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
+                  <path d="M4 6l4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+            </div>
           </div>
-          <ol className="roadmap">
-            {roadmap.map((step, index) => (
-              <li className="roadmap-step reveal-item" style={stagger(index + 1)} key={step.when}>
-                <span className="roadmap-dot" aria-hidden="true" />
-                <p className="roadmap-when">{step.when}</p>
-                <p className="roadmap-what">{step.activity}</p>
-                <span className="roadmap-tag">Tentative</span>
-              </li>
-            ))}
-          </ol>
+
+          <div className="plan-timeline-container reveal-item" style={stagger(1)}>
+            <div className="plan-timeline-track" aria-hidden="true">
+              <span className="plan-track-solid" />
+              <span className="plan-track-dashed" />
+            </div>
+
+            <ol className="plan-timeline-list" role="list">
+              {eventPlan.map((event, index) => {
+                const isExpanded = !!expandedEvents[event.id];
+                return (
+                  <li
+                    key={event.id}
+                    className={`plan-timeline-item ${event.isFirst ? "is-first" : ""} ${
+                      event.isOptional ? "is-optional" : ""
+                    } ${isExpanded ? "is-expanded" : ""} reveal-item`}
+                    style={stagger(index + 2)}
+                  >
+                    <div className="plan-marker-column" aria-hidden="true">
+                      <div className={`plan-node ${event.isFirst ? "plan-node-first" : ""} ${event.isOptional ? "plan-node-optional" : ""}`}>
+                        <span className="plan-node-number">{event.number}</span>
+                      </div>
+                      <div className="plan-node-stem" />
+                    </div>
+
+                    <article
+                      className={`plan-card ${event.isFirst ? "is-first-card" : ""} ${
+                        event.isOptional ? "is-optional-card" : ""
+                      } ${isExpanded ? "is-expanded-card" : ""}`}
+                      onClick={() => toggleEvent(event.id)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          toggleEvent(event.id);
+                        }
+                      }}
+                      role="button"
+                      tabIndex={0}
+                      aria-expanded={isExpanded}
+                      aria-controls={`event-content-${event.id}`}
+                      id={`event-card-${event.id}`}
+                    >
+                      <div className="plan-card-header">
+                        <div className="plan-card-eyebrow">
+                          <span className="plan-event-index">{event.label}</span>
+                          {event.isFirst && <span className="plan-badge-upcoming">Upcoming</span>}
+                        </div>
+                        <span
+                          className={`plan-badge-status ${
+                            event.isOptional ? "status-optional" : "status-tentative"
+                          }`}
+                        >
+                          {event.status}
+                        </span>
+                      </div>
+
+                      <div className="plan-card-date-wrap">
+                        <p className="plan-card-date">{event.date}</p>
+                      </div>
+
+                      <h3 className="plan-card-title">{event.title}</h3>
+
+                      <div className="plan-card-action" aria-hidden="true">
+                        <span className="plan-action-label">
+                          {isExpanded ? "Hide details" : "View details"}
+                        </span>
+                        <span className={`plan-chevron-wrap ${isExpanded ? "is-open" : ""}`}>
+                          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2">
+                            <path d="M4 6l4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        </span>
+                      </div>
+
+                      <div
+                        id={`event-content-${event.id}`}
+                        className="plan-card-body"
+                        aria-hidden={!isExpanded}
+                      >
+                        <div className="plan-card-body-inner">
+                          <div className="plan-card-expanded-content">
+                            <p className="plan-card-desc">{event.description}</p>
+                            {event.format && (
+                              <div className="plan-card-format-pill">
+                                <span className="format-label">Format:</span> {event.format}
+                              </div>
+                            )}
+                            <p className="plan-card-notice">
+                              {event.isOptional
+                                ? "Conducted only if academic calendar, venue availability and organising team capacity permit."
+                                : "Exact event dates and schedule will be announced after confirmation."}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </article>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+
+          {/* Planning Note Area */}
+          <div className="plan-notes-box reveal-item" style={stagger(8)}>
+            <div className="plan-notes-head">
+              <div className="plan-notes-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="16" x2="12" y2="12" />
+                  <line x1="12" y1="8" x2="12.01" y2="8" />
+                </svg>
+              </div>
+              <div className="plan-notes-title-group">
+                <p className="plan-notes-kicker">ACADEMIC CALENDAR &amp; SCHEDULE CONSIDERATIONS</p>
+                <h3 className="plan-notes-heading">Planning Note</h3>
+              </div>
+            </div>
+
+            <ul className="plan-notes-grid" role="list">
+              {planningNotes.map((note, index) => (
+                <li key={index} className="plan-notes-item">
+                  <span className="plan-notes-num" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <p className="plan-notes-text">{note}</p>
+                </li>
+              ))}
+            </ul>
+
+            <div className="plan-notes-disclaimer">
+              <p>
+                Exact event dates will be announced after confirmation. All proposed dates remain subject to faculty approvals, academic schedules, and venue availability.
+              </p>
+            </div>
+          </div>
         </Section>
 
         {/* Join */}

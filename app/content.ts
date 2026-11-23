@@ -101,12 +101,102 @@ export const featuredEvent = {
   ],
 };
 
-export const roadmap = [
-  { when: "December 2026", activity: "Club Inauguration & Cloud Workshop" },
-  { when: "Upcoming Months", activity: "Technical workshops and learning sessions" },
-  { when: "Upcoming Semesters", activity: "Hackathons and collaborative project building" },
-  { when: "Throughout the Year", activity: "Cloud challenges, open-source contributions and community activities" },
+export type EventPlanItem = {
+  id: string;
+  number: string;
+  label: string;
+  title: string;
+  date: string;
+  description: string;
+  status: "TENTATIVE" | "OPTIONAL";
+  isFirst?: boolean;
+  isOptional?: boolean;
+  format?: string;
+};
+
+export const eventPlan: EventPlanItem[] = [
+  {
+    id: "event-01",
+    number: "01",
+    label: "EVENT 01",
+    title: "Club Inauguration & Hands-On Workshop",
+    date: "27–28 November 2026",
+    description:
+      "Officially launch the AWS Student Builder Group, introduce its vision and welcome students to the world of AWS and cloud computing through a beginner-friendly hands-on practical activity.",
+    status: "TENTATIVE",
+    isFirst: true,
+    format: "In-Person Launch & Practical Activity",
+  },
+  {
+    id: "event-02",
+    number: "02",
+    label: "EVENT 02",
+    title: "Promethean",
+    date: "Last Week of December 2026",
+    description:
+      "Promethean – an upcoming club activity. Present it as a dedicated event in the proposed activity calendar without inventing specific activities or details that have not been finalized.",
+    status: "TENTATIVE",
+    format: "Club Activity",
+  },
+  {
+    id: "event-03",
+    number: "03",
+    label: "EVENT 03",
+    title: "Online Workshop",
+    date: "Second Week of February 2027",
+    description:
+      "An interactive online learning session focused on AWS, cloud computing and practical technology concepts. Encourage participants to learn, explore and gain hands-on knowledge remotely.",
+    status: "TENTATIVE",
+    format: "Interactive Online Session",
+  },
+  {
+    id: "event-04",
+    number: "04",
+    label: "EVENT 04",
+    title: "AWS Hackathon",
+    date: "Third Week of February 2027",
+    description:
+      "A team-based building experience where participants work on real-world problem statements, develop innovative prototypes and present their solutions, followed by evaluation and recognition.",
+    status: "TENTATIVE",
+    format: "Team Hackathon & Evaluation",
+  },
+  {
+    id: "event-05",
+    number: "05",
+    label: "EVENT 05",
+    title: "Technical Workshop",
+    date: "First Week of March 2027",
+    description:
+      "A focused, practical technical session designed to deepen students' knowledge of AWS and cloud technologies and connect theoretical concepts with real-world projects.",
+    status: "TENTATIVE",
+    format: "Hands-on Technical Session",
+  },
+  {
+    id: "event-06",
+    number: "06",
+    label: "OPTIONAL EVENT",
+    title: "Community Day",
+    date: "Optional – Towards the end of the academic year.",
+    description:
+      "A larger community gathering featuring student project demonstrations, guest interactions, networking and recognition. This activity will be conducted only if the academic calendar, venue availability and organising team's capacity permit.",
+    status: "OPTIONAL",
+    isOptional: true,
+    format: "Community Gathering & Networking",
+  },
 ];
+
+export const planningNotes = [
+  "The roadmap uses approximate week-based windows rather than fixed event dates, except for the launch dates.",
+  "The last week of December overlaps with the I B.Tech semester-end examination period, so the online/club activity schedule should remain flexible.",
+  "February activities are planned after the II B.Tech mid-examinations (1–6 February 2027).",
+  "The first week of March is close to the R&D Showcase scheduled for 6 March 2027. Coordination may be required.",
+  "Community Day is optional and subject to academic calendar, venue and organiser availability.",
+];
+
+export const roadmap = eventPlan.map((event) => ({
+  when: event.date,
+  activity: event.title,
+}));
 
 export const departments = [
   "Event Management",
