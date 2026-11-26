@@ -2,3 +2,9 @@ node_modules/
 .next/
 tsconfig.tsbuildinfo
 .env*
+
+# Original (uncropped) member photos stay local only. The site serves just the cropped squares in public/team/.
+/*.jpg
+/*.jpeg
+/*.png
+!/image.png

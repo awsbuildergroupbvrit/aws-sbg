@@ -1,11 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type SyntheticEvent } from "react";
 import type { ObjectiveIcon } from "./content";
 
 /** A page section that fades its `.reveal-item` children in the first time it scrolls into view. */
-export function Section({ id, className, labelledBy, threshold = 0.15, children }: { id: string; className: string; labelledBy?: string; threshold?: number; children: ReactNode }) {
+export function Section({ id, className, labelledBy, threshold = 0.12, children }: { id: string; className: string; labelledBy?: string; threshold?: number; children: ReactNode }) {
   const ref = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -32,13 +32,25 @@ export function Section({ id, className, labelledBy, threshold = 0.15, children 
 export const stagger = (index: number) => ({ "--i": index }) as CSSProperties;
 
 const initials = (name: string) =>
-  name.replace(/\s*Ma'am$/i, "").replace(/\./g, " ").split(/\s+/).filter(Boolean).slice(-2).map((word) => word[0].toUpperCase()).join("");
+  name.replace(/^(Dr|Mr|Mrs|Ms|Prof)\.\s*/i, "").replace(/\./g, " ").split(/\s+/).filter(Boolean).slice(-2).map((word) => word[0].toUpperCase()).join("");
 
-/** Oval portrait: shows the photo when one is set, otherwise an initials placeholder. */
+const blockSave = (event: SyntheticEvent) => event.preventDefault();
+
+/**
+ * Framed square portrait: shows the photo when one is set, otherwise an initials placeholder.
+ * Casual saving is blocked: no right-click menu, no dragging, no long-press "Save image" on phones, and a
+ * transparent shield sits on top so the browser never targets the <img> itself. This only deters casual
+ * copying (screenshots always work), which is why the files themselves are pre-cropped, small squares.
+ */
 export function Portrait({ name, photo, size = "16rem" }: { name: string; photo?: string; size?: string }) {
   return (
-    <div className={photo ? "portrait" : "portrait portrait-placeholder"} role="img" aria-label={photo ? name : `Photo placeholder for ${name}`}>
-      {photo ? <Image src={photo} alt="" fill sizes={`(max-width: 560px) 45vw, ${size}`} style={{ objectFit: "cover" }} /> : <span aria-hidden="true">{initials(name)}</span>}
+    <div className={photo ? "portrait" : "portrait portrait-placeholder"} role="img" aria-label={photo ? name : `Photo placeholder for ${name}`} onContextMenu={blockSave} onDragStart={blockSave}>
+      {photo ? (
+        <>
+          <Image src={photo} alt="" fill quality={90} draggable={false} sizes={`(max-width: 720px) 33vw, ${size}`} style={{ objectFit: "cover", objectPosition: "50% 20%" }} />
+          <span className="portrait-shield" aria-hidden="true" />
+        </>
+      ) : <span aria-hidden="true">{initials(name)}</span>}
     </div>
   );
 }
@@ -52,7 +64,7 @@ const iconPaths: Record<ObjectiveIcon, ReactNode> = {
 
 export function Icon({ name }: { name: ObjectiveIcon }) {
   return (
-    <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true">
       {iconPaths[name]}
     </svg>
   );
