@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import Intro from "./Intro";
 import { Icon, MaybeLink, Portrait, Section, stagger } from "./components";
-import { club, departments, featuredEvent, links, mentor, objectives, planningNotes, roadmap, roadmapInfo, team, vision } from "./content";
+import { club, featuredEvent, links, mentor, objectives, planningNotes, roadmap, roadmapInfo, team, vision } from "./content";
 
 // Shared length for the title typing, the SBG logo rise and the BVRIT logo video so they start and end together.
 const ANIMATION_SECONDS = 3;
@@ -296,18 +296,9 @@ export default function Home() {
               <p className="join-text">Whether you&apos;re passionate about technology, organizing events, designing, marketing or creating content, there&apos;s a place for you in our community.</p>
               <div className="join-actions">
                 <div>
-                  <MaybeLink href={links.joinForm} className="cta">Join Our Community ↗</MaybeLink>
-                  {!links.joinForm && <p className="cta-note">Recruitment form link coming soon.</p>}
+                  <a className="cta cta-wa" href={links.whatsapp} target="_blank" rel="noreferrer">Join WhatsApp Community ↗</a>
                 </div>
               </div>
-            </div>
-            <div className="join-departments reveal-item" style={stagger(2)}>
-              <p className="kicker">OPEN DEPARTMENTS</p>
-              <ul className="department-list" role="list">
-                {departments.map((department, index) => (
-                  <li key={department}><span>{pad(index + 1)}</span>{department}</li>
-                ))}
-              </ul>
             </div>
           </div>
         </Section>
@@ -318,9 +309,9 @@ export default function Home() {
             <p className="footer-tagline">{club.tagline}</p>
           </div>
           <nav className="footer-social" aria-label="Social media">
+            <MaybeLink href={links.whatsapp}>WhatsApp ↗</MaybeLink>
             <MaybeLink href={links.instagram}>Instagram ↗</MaybeLink>
             <MaybeLink href={links.linkedin}>LinkedIn ↗</MaybeLink>
-            <MaybeLink href={links.github}>GitHub ↗</MaybeLink>
           </nav>
           <div className="footer-legal">
             <p>© 2026 {club.name}. All rights reserved.</p>

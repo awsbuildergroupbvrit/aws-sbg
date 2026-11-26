@@ -258,19 +258,15 @@ a:focus-visible, button:focus-visible { outline: var(--bw) solid var(--accent); 
 .join-copy h2 { margin-bottom: 10px; font-size: clamp(1.9rem, 9.5vw, 5.25rem); }
 .join-text { margin-bottom: 12px; color: var(--ink-2); font-size: 12.5px; line-height: 1.5; }
 .join-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.cta.link-pending { cursor: not-allowed; color: var(--accent-ink); background: repeating-linear-gradient(-45deg, var(--accent) 0 8px, #e08700 8px 16px); }
-.cta-note { margin-top: 8px; color: var(--ink-2); font-size: 11px; }
-.department-list { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
-.department-list li { display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 7px; border: var(--bw) solid var(--line); background: var(--bg-2); font-size: 11.5px; font-weight: 600; transition: transform 120ms var(--ease), box-shadow 120ms var(--ease), color 120ms; }
-.department-list li:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--accent); color: var(--accent); }
-.department-list span { color: var(--accent); font-size: 10px; font-weight: 800; }
+.cta-wa { background: #25d366; }
+a.cta-wa:hover { background: #25d366; }
 
 /* ---------- Footer ---------- */
 .site-footer { display: grid; gap: 8px; padding: 14px var(--pad) 12px; background: var(--bg); }
 .footer-name { font-size: 13px; font-weight: 800; letter-spacing: -0.02em; }
 .footer-tagline { color: var(--accent); font-size: 12px; }
-.footer-social { display: flex; flex-wrap: wrap; gap: 6px; }
-.footer-social a, .footer-social span { padding: 4px 8px; border: var(--bw) solid var(--line); font-size: 11.5px; font-weight: 700; text-decoration: none; }
+.footer-social { display: flex; flex-wrap: wrap; gap: 5px; }
+.footer-social a, .footer-social span { padding: 4px 6px; border: var(--bw) solid var(--line); font-size: 11px; font-weight: 700; text-decoration: none; }
 .footer-social a:hover { color: var(--accent-ink); background: var(--accent); }
 .footer-social .link-pending { border-style: dashed; border-color: var(--ink-3); color: var(--ink-3); cursor: default; }
 .footer-legal { display: grid; gap: 0; padding-top: 8px; border-top: var(--bw) solid var(--line-soft); color: var(--ink-3); font-size: 10.5px; }
@@ -456,9 +452,8 @@ html[data-intro="skip"] .intro { display: none; }
   .event-theme { font-size: 14px; }
   .day-label { display: inline-block; margin-bottom: 10px; padding: 3px 8px; border: var(--bw) solid var(--line); color: var(--accent-ink); background: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
   .session-timeline li { font-size: 13px; }
-  .join-layout { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 40px; }
+  .join-layout { max-width: 46rem; }
   .join-text { font-size: 15px; }
-  .department-list li { font-size: 13.5px; padding: 8px 12px; }
   .site-footer { grid-template-columns: 1fr auto; padding-block: 28px 20px; }
   .footer-legal { grid-column: 1 / -1; display: flex; justify-content: space-between; flex-wrap: wrap; }
 }

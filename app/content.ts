@@ -19,10 +19,9 @@ export const club = {
 };
 
 export const links = {
-  joinForm: "", // Official recruitment Google Form URL
-  instagram: "",
-  linkedin: "",
-  github: "",
+  whatsapp: "https://chat.whatsapp.com/ES2zfCOkDYZDjWfZBYNw9r", // Community group invite
+  instagram: "https://www.instagram.com/aws.sbg.bvrit/",
+  linkedin: "https://www.linkedin.com/company/aws-student-builder-group-bvrit/",
 };
 
 export type Person = { name: string; role: string; photo?: string };
@@ -159,13 +158,3 @@ export const planningNotes = [
   "Community Day is optional and subject to academic calendar, venue and organiser availability.",
 ];
 
-export const departments = [
-  "Event Management",
-  "Operations",
-  "Sponsorship",
-  "Logistics",
-  "Media (Video Editors)",
-  "Technical",
-  "Marketing",
-  "Design",
-];
