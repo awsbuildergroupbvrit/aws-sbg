@@ -286,15 +286,35 @@ html[data-intro="skip"] .intro { display: none; }
 .intro { position: fixed; z-index: 50; inset: 0; overflow: hidden; display: grid; place-items: center; padding: 56px var(--pad); background: #000; color: var(--ink); cursor: none; }
 .intro-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 153, 0, 0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 153, 0, 0.09) 1px, transparent 1px); background-size: 32px 32px; opacity: 0; transform: scaleY(0); transform-origin: center; }
 .intro-scan { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.35) 0 1px, transparent 1px 3px); opacity: 0; }
-.intro:not(.is-boot) .intro-grid { animation: grid-in 600ms cubic-bezier(0.7, 0, 0.3, 1) forwards; }
-.intro:not(.is-boot) .intro-scan { opacity: 1; }
+.intro:not(.is-gate):not(.is-boot) .intro-grid { animation: grid-in 600ms cubic-bezier(0.7, 0, 0.3, 1) forwards; }
+.intro:not(.is-gate):not(.is-boot) .intro-scan { opacity: 1; }
+
+/* ENTER gate (before the boot) */
+.intro.is-gate { cursor: default; }
+.intro-gate { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; gap: 22px; padding: var(--pad); background: #000; text-align: center; }
+.intro-gate::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 153, 0, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 153, 0, 0.06) 1px, transparent 1px); background-size: 32px 32px; pointer-events: none; }
+.intro:not(.is-gate) .intro-gate { animation: gate-out 420ms steps(5, end) forwards; pointer-events: none; }
+.gate-logo { position: relative; width: clamp(110px, 32vw, 180px); padding: 12px; border: var(--bw) solid var(--line); background: #000; box-shadow: 6px 6px 0 var(--accent); animation: gate-float 3s ease-in-out infinite; }
+.gate-logo img { display: block; width: 100%; height: auto; }
+.gate-enter { position: relative; display: inline-flex; align-items: center; gap: 14px; padding: 16px 34px; border: 3px solid var(--line); color: var(--accent-ink); background: var(--accent); box-shadow: 8px 8px 0 var(--ink); font-size: clamp(1.4rem, 7vw, 2.4rem); font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: transform 120ms var(--ease), box-shadow 120ms var(--ease); animation: gate-pulse 1.6s steps(2, end) infinite; }
+.gate-enter i { font-style: normal; font-size: 0.8em; }
+.gate-enter:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--ink); }
+.gate-enter:active, .intro.is-entered .gate-enter { transform: translate(8px, 8px); box-shadow: 0 0 0 var(--ink); animation: none; }
+.gate-enter:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; }
+.gate-hint { position: relative; color: var(--ink-3); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+.gate-hint kbd { padding: 1px 6px; border: var(--bw) solid var(--ink-3); color: var(--ink-2); font-family: inherit; }
+@keyframes gate-pulse { 50% { box-shadow: 8px 8px 0 var(--accent), 8px 8px 0 4px var(--ink); } }
+@keyframes gate-float { 50% { transform: translateY(-6px); } }
+@keyframes gate-out { 0% { opacity: 1; } 40% { opacity: 1; clip-path: inset(0 0 0 0); } 100% { opacity: 0; clip-path: inset(50% 0 50% 0); } }
 
 /* Boot cursor (phase 1) */
 .intro-boot { position: absolute; font-size: 15px; font-weight: 700; }
 .intro-boot::after { content: ""; }
-.intro-boot { clip-path: inset(0 100% 0 0); animation: boot-type 500ms 150ms steps(13, end) forwards; }
+.intro-boot { clip-path: inset(0 100% 0 0); }
+.intro.is-boot .intro-boot { animation: boot-type 500ms 150ms steps(13, end) forwards; }
+.intro.is-gate .intro-boot { display: none; }
 .intro-caret { display: inline-block; width: 0.6em; height: 1.05em; margin-left: 4px; vertical-align: -0.15em; background: var(--accent); animation: blink 0.5s steps(1) infinite; }
-.intro:not(.is-boot) .intro-boot { animation: intro-out 120ms steps(2, end) forwards; }
+.intro:not(.is-gate):not(.is-boot) .intro-boot { animation: intro-out 120ms steps(2, end) forwards; }
 
 /* HUD corners */
 .intro-hud span { position: absolute; padding: 6px 8px; color: var(--ink-2); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; opacity: 0; }
@@ -303,19 +323,19 @@ html[data-intro="skip"] .intro { display: none; }
 .hud-tr { top: 14px; right: 14px; } .hud-tr::before { top: 0; right: 0; border-top-width: 2px !important; border-right-width: 2px !important; }
 .hud-bl { bottom: 14px; left: 14px; color: var(--accent) !important; } .hud-bl::before { bottom: 0; left: 0; border-bottom-width: 2px !important; border-left-width: 2px !important; }
 .hud-br { bottom: 14px; right: 14px; } .hud-br::before { bottom: 0; right: 0; border-bottom-width: 2px !important; border-right-width: 2px !important; }
-.intro:not(.is-boot) .intro-hud span { animation: show 1ms forwards, hud-flicker 400ms steps(4, end); }
-.intro:not(.is-boot) .hud-tr, .intro:not(.is-boot) .hud-br { animation-delay: 120ms; }
+.intro:not(.is-gate):not(.is-boot) .intro-hud span { animation: show 1ms forwards, hud-flicker 400ms steps(4, end); }
+.intro:not(.is-gate):not(.is-boot) .hud-tr, .intro:not(.is-gate):not(.is-boot) .hud-br { animation-delay: 120ms; }
 
 /* Stage */
 .intro-stage { position: relative; z-index: 1; width: min(100%, 64rem); display: grid; justify-items: center; gap: 18px; text-align: center; opacity: 0; }
-.intro:not(.is-boot) .intro-stage { opacity: 1; }
+.intro:not(.is-gate):not(.is-boot) .intro-stage { opacity: 1; }
 
 .intro-logo { position: relative; width: clamp(92px, 26vw, 150px); aspect-ratio: 1; padding: 10px; border: var(--bw) solid var(--line); background: #000; box-shadow: 6px 6px 0 var(--accent); transform: scale(0); }
 .intro-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .intro-mosaic { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(8, 1fr); }
 .intro-mosaic i { background: var(--accent); }
 .intro.is-assemble .intro-logo, .intro.is-title .intro-logo, .intro.is-log .intro-logo, .intro.is-glitch .intro-logo, .intro.is-exit .intro-logo { animation: logo-slam 380ms steps(4, end) forwards; }
-.intro:not(.is-boot) .intro-mosaic i { animation: tile-out 1ms forwards, tile-flash 160ms steps(2, end); animation-delay: calc(var(--t) + 250ms), var(--t); }
+.intro:not(.is-gate):not(.is-boot) .intro-mosaic i { animation: tile-out 1ms forwards, tile-flash 160ms steps(2, end); animation-delay: calc(var(--t) + 250ms), var(--t); }
 
 .intro-title { display: grid; font-size: clamp(2.1rem, 10.5vw, 7.5rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.05em; text-transform: uppercase; white-space: pre; }
 .intro-title span { min-height: 0.95em; }
@@ -339,7 +359,7 @@ html[data-intro="skip"] .intro { display: none; }
 .intro-bar-num { position: absolute; top: 50%; right: 8px; transform: translateY(-50%); padding: 0 4px; background: #000; font-size: 11px; font-weight: 800; }
 
 .intro-skip { position: absolute; bottom: 52px; left: 0; right: 0; z-index: 1; color: var(--ink-3); font-size: 10px; letter-spacing: 0.14em; text-align: center; text-transform: uppercase; opacity: 0; }
-.intro:not(.is-boot) .intro-skip { animation: show 1ms 1200ms forwards; }
+.intro:not(.is-gate):not(.is-boot) .intro-skip { animation: show 1ms 1200ms forwards; }
 
 /* Glitch (RGB split + jitter) just before the exit */
 .intro.is-glitch .intro-stage { animation: jitter 300ms steps(6, end); }
